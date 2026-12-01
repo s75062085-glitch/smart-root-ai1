@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#123c2b" />
+  <meta name="description" content="SMART ROOT AI — farmer assistant and AI plant leaf photo screening." />
+  <title>SMART ROOT AI | Farmer Assistant & Plant Health</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--green:#164b35;--green2:#216b49;--mint:#eaf4ed;--lime:#c9e6a7;--ink:#1b2b22;--muted:#718077;--line:#e5ece6;--paper:#f7faf7;--white:#fff;--gold:#d9a441;--shadow:0 18px 55px rgba(20,55,35,.09)}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
+    .shell{min-height:100vh;display:grid;grid-template-columns:258px 1fr}.side{background:#123c2b;color:#fff;padding:27px 18px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;gap:12px;align-items:center;padding:0 7px}.logo{height:43px;width:43px;border-radius:14px;background:linear-gradient(145deg,#d8efb6,#83bb78);display:grid;place-items:center;color:#17452f;font-size:23px}.brand b{font:800 17px Manrope;letter-spacing:.4px}.brand small{display:block;color:#b7cdbd;font-size:11px;margin-top:3px}.nav-label{font-size:10px;color:#9bb9a4;text-transform:uppercase;letter-spacing:1.5px;padding:0 12px;margin-bottom:-16px}.nav{display:grid;gap:8px}.nav button{border:0;background:transparent;color:#c5d7cb;padding:13px 14px;border-radius:12px;text-align:left;display:flex;gap:12px;align-items:center;font-weight:600}.nav button.active,.nav button:hover{background:#24583f;color:#fff}.nav .ico{font-size:18px;width:23px;text-align:center}.side-foot{margin-top:auto;border-top:1px solid #315b45;padding:17px 9px 0;color:#b5cbb9;font-size:11px;line-height:1.7}
+    main{padding:28px clamp(18px,4vw,55px) 48px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:27px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:var(--green2);font-weight:700}.top h1{font:800 clamp(23px,3vw,32px) Manrope;margin:7px 0 0;letter-spacing:-.8px}.top-right{display:flex;align-items:center;gap:10px}.status{background:#fff;border:1px solid var(--line);border-radius:30px;padding:9px 13px;font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center}.dot{width:8px;height:8px;border-radius:50%;background:#d59a36}.dot.ok{background:#32a36a}.lang{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;color:var(--green);font-weight:700}
+    .hero{background:linear-gradient(110deg,#174a34,#286b48);border-radius:22px;padding:28px 32px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow);margin-bottom:22px}.hero:after{content:"🌿";position:absolute;font-size:125px;right:7%;top:-10px;opacity:.13;transform:rotate(-18deg)}.hero h2{font:800 23px Manrope;margin:0 0 8px;max-width:600px}.hero p{margin:0;color:#d4e6d8;line-height:1.65;max-width:630px;font-size:14px}.hero-tag{display:inline-block;margin-top:17px;border:1px solid #6b9878;border-radius:30px;padding:7px 11px;color:#e2f1e5;font-size:11px}
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{background:#fff;border:1px solid var(--line);border-radius:19px;padding:23px;box-shadow:0 6px 22px rgba(22,60,40,.035)}.card-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:15px}.card-icon{height:43px;width:43px;border-radius:13px;background:var(--mint);display:grid;place-items:center;font-size:21px}.card h3{font:800 17px Manrope;margin:12px 0 6px}.card p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}.pill{background:#eff6ef;color:#39734f;border-radius:30px;padding:6px 9px;font-size:10px;font-weight:700;white-space:nowrap}
+    .feature-list{display:grid;gap:9px;margin:17px 0 20px}.feature{font-size:12px;color:#53635a;display:flex;gap:8px;align-items:center}.tick{color:#389260;font-weight:800}.primary{border:0;background:var(--green2);color:#fff;border-radius:11px;padding:12px 17px;font-weight:700;font-size:13px}.primary:hover{background:var(--green)}.secondary{border:1px solid var(--line);background:#fff;color:var(--green);border-radius:10px;padding:10px 13px;font-weight:700;font-size:12px}.view{display:none}.view.active{display:block}
+    .workspace{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}.panel-title{padding:18px 21px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.panel-title h3{font:800 15px Manrope;margin:0}.panel-body{padding:20px}.chat-log{height:390px;overflow:auto;display:flex;flex-direction:column;gap:13px;padding:20px;background:#fbfdfb}.bubble{max-width:86%;padding:12px 14px;border-radius:14px;font-size:13px;line-height:1.65;white-space:pre-wrap}.bot{background:#edf5ee;align-self:flex-start;border-bottom-left-radius:4px}.user{background:#1e6040;color:white;align-self:flex-end;border-bottom-right-radius:4px}.chat-form{display:flex;gap:9px;padding:14px;border-top:1px solid var(--line)}.chat-form input{flex:1;min-width:0;border:1px solid var(--line);border-radius:11px;padding:12px 14px;outline:none}.chat-form input:focus,textarea:focus,select:focus{border-color:#65a77a;box-shadow:0 0 0 3px #eaf4ed}.side-tip{background:#f2f7f1;border-radius:14px;padding:16px}.side-tip h4{font:700 13px Manrope;margin:0 0 9px}.side-tip button{display:block;width:100%;text-align:left;background:white;border:1px solid #e2ebe2;border-radius:9px;padding:10px;margin-top:7px;color:#526459;font-size:11px}
+    .upload-zone{border:1.5px dashed #b9cdbd;background:#f9fcf9;border-radius:15px;padding:26px;text-align:center;display:grid;justify-items:center;gap:9px}.upload-zone .upicon{font-size:32px}.upload-zone strong{font:700 14px Manrope}.upload-zone small{color:var(--muted);font-size:11px}.upload-zone input{max-width:100%;font-size:11px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.field label{display:block;font-size:11px;font-weight:700;color:#526459;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:white;outline:none;font-size:12px}.field textarea{resize:vertical;min-height:74px}.preview{max-width:100%;max-height:230px;border-radius:12px;display:none;margin:10px auto 0}.result{display:none;margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:18px;background:#fcfefc}.result h4{font:800 14px Manrope;margin:0 0 10px}.result-text{font-size:13px;line-height:1.75;white-space:pre-wrap;color:#405247}.disclaimer{font-size:10px;color:#8a7560;background:#fff8ec;padding:10px 12px;border-radius:9px;margin-top:13px;line-height:1.5}
+    .footer{margin-top:24px;text-align:center;color:#96a39a;font-size:10px;line-height:1.7}.error{color:#a53b35;background:#fff1ef;border-radius:10px;padding:11px;font-size:12px;margin-top:10px;display:none}.loading{opacity:.65;pointer-events:none}.mini{font-size:10px;color:#87958b}
+    @media(max-width:900px){.shell{grid-template-columns:78px 1fr}.side{padding:22px 10px}.brand{justify-content:center;padding:0}.brand-text,.nav-label,.nav button .navtext,.side-foot{display:none}.nav button{justify-content:center;padding:14px 5px}.nav .ico{font-size:20px}.workspace{grid-template-columns:1fr}.workspace .tips-col{display:none}}
+    @media(max-width:620px){.shell{display:block}.side{position:sticky;top:0;z-index:5;height:auto;padding:9px 12px;flex-direction:row;align-items:center;justify-content:space-between}.brand{gap:8px}.brand-text{display:block}.logo{height:35px;width:35px}.brand b{font-size:13px}.brand small{font-size:9px}.nav{display:flex;gap:3px}.nav button{padding:9px;border-radius:9px}.nav .ico{font-size:17px}.navtext,.side-foot,.nav-label{display:none!important}main{padding:19px 14px 32px}.top{align-items:flex-start;flex-direction:column;margin-bottom:18px}.top-right{width:100%;justify-content:space-between}.hero{padding:23px 21px}.hero h2{font-size:20px}.hero:after{right:-2%;font-size:90px}.cards{grid-template-columns:1fr}.card{padding:19px}.chat-log{height:48vh;min-height:290px}.form-row{grid-template-columns:1fr}.status{font-size:10px}.panel-body{padding:15px}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand"><div class="logo">🌱</div><div class="brand-text"><b>SMART ROOT AI</b><small>Intelligent plant care</small></div></div>
+    <div class="nav-label">Workspace</div>
+    <nav class="nav">
+      <button class="active" data-view="home"><span class="ico">⌂</span><span class="navtext">Overview</span></button>
+      <button data-view="assistant"><span class="ico">✧</span><span class="navtext">Farmer Assistant</span></button>
+      <button data-view="disease"><span class="ico">⌕</span><span class="navtext">Disease Detection</span></button>
+    </nav>
+    <div class="side-foot">Healthy Roots.<br>Intelligent Decisions.<br>Sustainable Agriculture.</div>
+  </aside>
+  <main>
+    <header class="top">
+      <div><div class="eyebrow">AI for sustainable agriculture</div><h1 id="pageTitle">Welcome to SMART ROOT AI</h1></div>
+      <div class="top-right"><div class="status"><span class="dot" id="apiDot"></span><span id="apiStatus">Checking AI connection…</span></div><select class="lang" id="language" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option></select></div>
+    </header>
+
+    <section class="view active" id="home">
+      <div class="hero"><h2>Smarter farming begins with the right guidance.</h2><p>Your digital farming companion for crop-care questions and first-look plant health screening. Built with a special focus on Tulsi and sustainable cultivation.</p><span class="hero-tag">✦ Farmer Assistant + Plant Disease Detection</span></div>
+      <div class="cards">
+        <article class="card"><div class="card-head"><div class="card-icon">✧</div><span class="pill">AI CHAT</span></div><h3>AI Farmer Assistant</h3><p>Ask farming questions in Hindi or English and receive practical, easy-to-understand guidance.</p><div class="feature-list"><div class="feature"><span class="tick">✓</span> Tulsi cultivation and care</div><div class="feature"><span class="tick">✓</span> Watering, soil and nutrition guidance</div><div class="feature"><span class="tick">✓</span> Preventive and sustainable practices</div></div><button class="primary" data-open="assistant">Open Farmer Assistant →</button></article>
+        <article class="card"><div class="card-head"><div class="card-icon">⌕</div><span class="pill">PHOTO ANALYSIS</span></div><h3>AI Disease Detection</h3><p>Upload a clear leaf photo to receive an AI visual screening, possible causes and safe next steps.</p><div class="feature-list"><div class="feature"><span class="tick">✓</span> JPG, PNG and WEBP photos</div><div class="feature"><span class="tick">✓</span> Possible symptoms and causes</div><div class="feature"><span class="tick">✓</span> Guidance on when to seek expert help</div></div><button class="primary" data-open="disease">Analyse a Leaf Photo →</button></article>
+      </div>
+      <div class="footer">SMART ROOT AI · NCSC State-Level Project Demonstration<br>AI outputs are informational and should be verified by a qualified agricultural expert.</div>
+    </section>
+
+    <section class="view" id="assistant">
+      <div class="hero"><h2>AI Farmer Assistant</h2><p>Ask about Tulsi, soil care, irrigation, plant nutrition, pests or sustainable farming. Keep questions specific for more useful answers.</p></div>
+      <div class="workspace">
+        <div class="panel">
+          <div class="panel-title"><h3>Conversation</h3><button class="secondary" id="clearChat">Clear chat</button></div>
+          <div class="chat-log" id="chatLog"><div class="bubble bot">Namaste! I am SMART ROOT AI Farmer Assistant. 🌱<br><br>Ask me a farming question. You can write in Hindi or English.</div></div>
+          <form class="chat-form" id="chatForm"><input id="chatInput" maxlength="1500" placeholder="Ask about Tulsi or farming…" autocomplete="off" required><button class="primary" type="submit" id="sendBtn">Send ↑</button></form>
+        </div>
+        <aside class="tips-col"><div class="side-tip"><h4>Try asking</h4><button class="suggestion">How often should I water Tulsi?</button><button class="suggestion">What causes yellow leaves in Tulsi?</button><button class="suggestion">How can I improve soil health naturally?</button><button class="suggestion">What is the best way to prevent fungal problems?</button></div></aside>
+      </div>
+    </section>
+
+    <section class="view" id="disease">
+      <div class="hero"><h2>AI Plant Disease Detection</h2><p>Upload a clear photo of one affected leaf. The AI will review visible symptoms and explain possible causes. This is a screening aid, not a confirmed diagnosis.</p></div>
+      <div class="workspace">
+        <div class="panel"><div class="panel-title"><h3>Leaf photo analysis</h3><span class="pill">MAX 7 MB</span></div>
+          <div class="panel-body">
+            <form id="diagnoseForm">
+              <div class="upload-zone"><div class="upicon">📷</div><strong>Choose a clear leaf photograph</strong><small>Use good lighting. Keep one leaf in focus where possible.</small><input id="leafFile" type="file" accept="image/jpeg,image/png,image/webp" required><img id="preview" class="preview" alt="Selected leaf preview"></div>
+              <div class="form-row">
+                <div class="field"><label for="crop">Plant / crop</label><select id="crop"><option>Tulsi</option><option>Tomato</option><option>Potato</option><option>Chilli</option><option>Rice</option><option>Wheat</option><option>Other / not sure</option></select></div>
+                <div class="field"><label for="notes">What have you noticed?</label><input id="notes" maxlength="500" placeholder="e.g. yellow spots, curling…"></div>
+              </div>
+              <button class="primary" id="analyseBtn" type="submit">Analyse Photo ✦</button>
+              <div class="error" id="diagnoseError"></div>
+            </form>
+            <div class="result" id="diagnoseResult"><h4>AI screening report</h4><div class="result-text" id="diagnoseText"></div><div class="disclaimer">Important: This is an AI visual screening, not a certified diagnosis. Do not apply pesticide based only on this result. Confirm uncertain or serious cases with a local KVK or qualified agricultural expert.</div></div>
+          </div>
+        </div>
+        <aside class="tips-col"><div class="side-tip"><h4>Photo tips</h4><p class="mini">• Photograph in natural daylight.<br><br>• Keep the leaf steady and in focus.<br><br>• Include the whole leaf and affected area.<br><br>• Avoid filters and heavy shadows.</p></div></aside>
+      </div>
+    </section>
+    <div class="footer">Made for learning and demonstration · Protect plant health with evidence-based decisions.</div>
+  </main>
+</div>
+<script>
+const views = ["home","assistant","disease"];
+const titles = {home:"Welcome to SMART ROOT AI",assistant:"AI Farmer Assistant",disease:"AI Plant Disease Detection"};
+function openView(name){
+  views.forEach(v=>document.getElementById(v).classList.toggle("active",v===name));
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
+  document.getElementById("pageTitle").textContent=titles[name];
+}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>openView(b.dataset.view)));
+document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openView(b.dataset.open)));
+
+const language = document.getElementById("language");
+const chatLog = document.getElementById("chatLog");
+const chatInput = document.getElementById("chatInput");
+function addBubble(text,who){const div=document.createElement("div");div.className="bubble "+who;div.textContent=text;chatLog.appendChild(div);chatLog.scrollTop=chatLog.scrollHeight;return div;}
+document.getElementById("clearChat").addEventListener("click",()=>{chatLog.innerHTML="";addBubble("Chat cleared. Ask a new farming question. 🌱","bot");});
+document.querySelectorAll(".suggestion").forEach(b=>b.addEventListener("click",()=>{chatInput.value=b.textContent;chatInput.focus();}));
+document.getElementById("chatForm").addEventListener("submit",async e=>{
+  e.preventDefault();const message=chatInput.value.trim();if(!message)return;
+  addBubble(message,"user");chatInput.value="";
+  const waiting=addBubble("Thinking…","bot");
+  document.getElementById("sendBtn").disabled=true;
+  try{
+    const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,language:language.value})});
+    const d=await r.json();if(!r.ok)throw new Error(d.error||"Request failed");
+    waiting.textContent=d.answer;
+  }catch(err){waiting.textContent="I couldn't connect to the AI service.\n\n"+err.message;}
+  finally{document.getElementById("sendBtn").disabled=false;chatLog.scrollTop=chatLog.scrollHeight;}
+});
+
+const fileInput=document.getElementById("leafFile"), preview=document.getElementById("preview");
+fileInput.addEventListener("change",()=>{
+  const file=fileInput.files[0];preview.style.display="none";
+  if(!file)return;
+  if(file.size>7*1024*1024){fileInput.value="";showError("diagnoseError","Image must be smaller than 7 MB.");return;}
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){fileInput.value="";showError("diagnoseError","Please select a JPG, PNG or WEBP image.");return;}
+  hideError("diagnoseError");preview.src=URL.createObjectURL(file);preview.style.display="block";
+});
+function showError(id,msg){const el=document.getElementById(id);el.textContent=msg;el.style.display="block";}
+function hideError(id){document.getElementById(id).style.display="none";}
+document.getElementById("diagnoseForm").addEventListener("submit",async e=>{
+  e.preventDefault();const file=fileInput.files[0];if(!file)return;
+  const btn=document.getElementById("analyseBtn");btn.disabled=true;btn.textContent="Analysing…";hideError("diagnoseError");
+  const result=document.getElementById("diagnoseResult");result.style.display="none";
+  const form=new FormData();form.append("leaf",file);form.append("crop",document.getElementById("crop").value);form.append("notes",document.getElementById("notes").value);form.append("language",language.value);
+  try{
+    const r=await fetch("/api/diagnose",{method:"POST",body:form});const d=await r.json();if(!r.ok)throw new Error(d.error||"Analysis failed");
+    document.getElementById("diagnoseText").textContent=d.answer;result.style.display="block";result.scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(err){showError("diagnoseError",err.message);}
+  finally{btn.disabled=false;btn.textContent="Analyse Photo ✦";}
+});
+async function checkHealth(){
+  try{const r=await fetch("/api/health");const d=await r.json();const dot=document.getElementById("apiDot"),status=document.getElementById("apiStatus");dot.classList.toggle("ok",d.aiConfigured);status.textContent=d.aiConfigured?"AI service connected":"API key needed";}
+  catch{document.getElementById("apiStatus").textContent="Server not connected";}
+}
+checkHealth();
+</script>
+</body>
+</html>
